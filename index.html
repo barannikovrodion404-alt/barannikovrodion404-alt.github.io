@@ -41,28 +41,25 @@ h1{position:absolute;z-index:2;left:0;right:0;top:clamp(18px,3vw,40px);margin:0;
 #player[open]{display:flex;flex-direction:column}
 #player nav{display:flex;justify-content:space-between;align-items:center;padding:4px clamp(12px,2vw,28px)}
 #player nav div{display:flex;gap:22px}
-#player nav a{color:#fff;align-self:center;padding:12px 0;font-weight:500}
-#player nav button{min-height:48px;min-width:44px;font-weight:800;color:#fff}
+#player nav button{white-space:nowrap;min-height:48px;min-width:44px;font-weight:800;color:#fff}
 #player nav [aria-pressed=true]{color:var(--red)}
 #player video{flex:1;width:100%;min-height:0;background:#000}
 #close svg{width:22px;display:block;margin:auto;stroke:currentColor;stroke-width:2.5}
 </style>
 <dialog id="player" aria-label="Showreel player">
 <nav><div><button id="tab-ai" data-reel="ai">AI showreel</button><button id="tab-cg" data-reel="cg">CG showreel</button></div>
-<div><a id="yt" href="https://www.youtube.com/watch?v=0gNkDNm1PFE" target="_blank" rel="noopener">YouTube</a><button id="close" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M2 2l16 16M18 2L2 18"/></svg></button></div></nav>
+<button id="close" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M2 2l16 16M18 2L2 18"/></svg></button></nav>
 <video id="film" controls playsinline preload="none"></video>
 </dialog>
 <script>
 {
 const dlg=document.getElementById('player'),film=document.getElementById('film');
 const loops=[...document.querySelectorAll('.reel video')];
-const yt={ai:'0gNkDNm1PFE',cg:'qkf6vUjATkg'};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const roll=on=>loops.forEach(v=>on&&!calm?v.play().catch(()=>{}):v.pause());
 function show(r){
   if(film.dataset.reel!==r){film.dataset.reel=r;film.poster=r+'.jpg';film.src=r+'-showreel.mp4'}
   dlg.querySelectorAll('[data-reel]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.reel===r));
-  document.getElementById('yt').href='https://www.youtube.com/watch?v='+yt[r];
   if(!dlg.open)dlg.showModal();
   roll(false);film.play().catch(()=>{});film.focus();
 }
